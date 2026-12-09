@@ -132,27 +132,43 @@ def get_with_retry(url, params=None, timeout=30, max_retries=5):
 # Taxa (species metadata + taxonomy)
 # ---------------------------------------------------------------------------
 
+def allowed_photo_metadata(photo):
+    """Return (image_url, license_code, attribution) if the photo's license is
+    allowed and it has a URL, else None."""
+    license_code = ((photo or {}).get("license_code") or "").lower()
+    if license_code not in ALLOWED_LICENSES:
+        return None
+
+    image_url = (
+        photo.get("medium_url")
+        or photo.get("small_url")
+        or photo.get("square_url")
+        or photo.get("url")
+    )
+    if not image_url:
+        return None
+
+    return image_url, license_code, photo.get("attribution")
+
+
 def parse_taxon(taxon):
     """Extract species metadata and taxonomy from an iNaturalist taxon record.
 
     Returns a dict with wikipedia_summary, wikipedia_url, image_url,
     license_code, attribution, rank and one key per rank in TAXONOMY_RANKS.
     """
-    default_photo = taxon.get("default_photo") or {}
+    candidates = [taxon.get("default_photo") or {}]
+    candidates += [tp.get("photo") or {} for tp in taxon.get("taxon_photos") or []]
 
-    image_url = (
-        default_photo.get("medium_url")
-        or default_photo.get("small_url")
-        or default_photo.get("square_url")
-        or default_photo.get("url")
-    )
+    chosen = next((m for m in map(allowed_photo_metadata, candidates) if m), None)
+    image_url, license_code, attribution = chosen or (None, None, None)
 
     info = {
         "wikipedia_summary": taxon.get("wikipedia_summary"),
         "wikipedia_url": taxon.get("wikipedia_url"),
         "image_url": image_url,
-        "license_code": default_photo.get("license_code"),
-        "attribution": default_photo.get("attribution"),
+        "license_code": license_code,
+        "attribution": attribution,
         "rank": taxon.get("rank"),
     }
 
@@ -169,6 +185,31 @@ def parse_taxon(taxon):
         info[rank] = lineage.get(rank)
 
     return info
+
+
+def find_observation_photo(taxon_id):
+    """Last-resort species image: an allowed-license photo from an observation of
+    exactly this taxon (same fallback as backfill_species_metadata.py)."""
+    params = [
+        ("taxon_id", str(taxon_id)),
+        ("has[]", "photos"),
+        ("photo_license", ",".join(sorted(c.upper() for c in ALLOWED_LICENSES))),
+        ("per_page", "50"),
+        ("order_by", "created_at"),
+        ("order", "desc"),
+    ]
+    response = get_with_retry(INATURALIST_OBSERVATIONS_URL, params=params)
+    time.sleep(PAUSE_SECONDS)
+
+    for obs in response.json().get("results", []):
+        # taxon_id also matches descendant taxa; require the exact taxon.
+        if (obs.get("taxon") or {}).get("id") != taxon_id:
+            continue
+        for photo in obs.get("photos") or []:
+            metadata = allowed_photo_metadata(photo)
+            if metadata:
+                return metadata
+    return None
 
 
 def prefetch_taxa(taxon_ids):
@@ -189,7 +230,19 @@ def prefetch_taxa(taxon_ids):
         )
 
         for taxon in response.json().get("results", []):
-            TAXON_CACHE[taxon["id"]] = parse_taxon(taxon)
+            info = parse_taxon(taxon)
+
+            # Last resort: no allowed default/taxon photo, so look at observation photos.
+            if info["image_url"] is None:
+                try:
+                    chosen = find_observation_photo(taxon["id"])
+                except requests.RequestException as exc:
+                    print(f"  Observation photo lookup failed for taxon {taxon['id']}: {exc}")
+                    chosen = None
+                if chosen:
+                    info["image_url"], info["license_code"], info["attribution"] = chosen
+
+            TAXON_CACHE[taxon["id"]] = info
 
         # Anything iNaturalist didn't return: remember it as empty so we
         # don't ask again.
