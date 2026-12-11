@@ -59,3 +59,4 @@ inat_logs/
 
 #test results
 backend/tests/test_results/
+e2e/src/test_results/
