@@ -44,8 +44,8 @@ Differences from the plain-English cases:
   * L8-009 accepts both outcomes the plain-English case allows (None, or a
     json.JSONDecodeError).
 
-Run all tests - python -m pytest backend/tests/ -v
-Run one test - python -m pytest backend/tests/test_endpoints_L8.py::{name of the test} -v
+Run all tests - py -m pytest backend/tests/ -v
+Run one test - py -m pytest backend/tests/test_endpoints_L8.py::{name of the test} -v
 """
 import asyncio
 import json

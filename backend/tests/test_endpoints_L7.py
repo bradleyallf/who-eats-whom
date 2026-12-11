@@ -38,8 +38,8 @@ Differences from the plain-English cases:
   * L7-028 is tested with the one version that exists: the results must be
     exactly the places that version has.
 
-Run all tests - python -m pytest backend/tests/ -v
-Run one test - python -m pytest backend/tests/test_endpoints_L7.py::{name of the test} -v
+Run all tests - py -m pytest backend/tests/ -v
+Run one test - py -m pytest backend/tests/test_endpoints_L7.py::{name of the test} -v
 """
 import psycopg
 

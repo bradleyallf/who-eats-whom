@@ -42,8 +42,8 @@ Differences from the plain-English cases:
   * taxon.default_photo is built from the OBSERVATION's image_url, not from the
     species' image_url (L4-063 and L4-064 check that).
 
-Run all tests - python -m pytest backend/tests/ -v
-Run one test - python -m pytest backend/tests/test_endpoints_L4.py::{name of the test} -v
+Run all tests - py -m pytest backend/tests/ -v
+Run one test - py -m pytest backend/tests/test_endpoints_L4.py::{name of the test} -v
 """
 import psycopg
 

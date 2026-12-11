@@ -45,8 +45,8 @@ Differences from the plain-English cases:
     endpoint only uses etl_version to check that the version exists and to label
     the response. Its Cypher query does not filter pairs by version.
 
-Run all tests - python -m pytest backend/tests/ -v
-Run one test - python -m pytest backend/tests/test_endpoints_L5.py::{name of the test} -v
+Run all tests - py -m pytest backend/tests/ -v
+Run one test - py -m pytest backend/tests/test_endpoints_L5.py::{name of the test} -v
 """
 import psycopg
 
@@ -532,8 +532,7 @@ def test_L5_016_filter_by_both_where_pair_does_not_exist_returns_empty_list(clie
   assert resp.json()["results"] == []
 
 
-# L5-017 (the same pair in two ETL versions) is not tested: no pair exists in
-# two versions.
+# L5-017 (the same pair in two ETL versions) is not tested: there aren't 2 etl versions locally.
 
 
 # =========================================================================

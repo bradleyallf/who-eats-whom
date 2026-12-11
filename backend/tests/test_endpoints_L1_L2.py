@@ -22,8 +22,8 @@ Conventions used throughout this file:
   * Test names follow the plain-English test IDs, e.g. test_L1_002_...
     covers test case L1-002.
 
-Run all tests - python -m pytest backend/tests/ -v
-Run one test - python -m pytest backend/tests/test_endpoints_L1_L2.py::{name of the test} -v
+Run all tests - py -m pytest backend/tests/ -v
+Run one test - py -m pytest backend/tests/test_endpoints_L1_L2.py::{name of the test} -v
 """
 import psycopg
 

@@ -1,0 +1,37 @@
+Who Eats Whom - test report
+Started:  2026-12-11 13:37:34
+Finished: 2026-12-11 13:38:11  (37.0s)
+Cypress:  15.21.2 (electron 138.0.7204.251)
+Result:   29 passed, 0 failed, 0 skipped
+
+Tests
+-----
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-001: Home page loads at root path  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-002: About page loads  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-003: How to Submit page loads  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-004: Interactive Food Web page loads  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-005: Who Search page loads  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-006: Higher Level Chart page loads  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-007: Unknown route shows NotFound page  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-008: All nav links navigate to correct pages without a full reload  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-009: Metric cards render on page load (three, no edges)  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-010: Metric values are formatted with locale separators  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-011: Metric cards show a dash before the API responds  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-012: Metric cards populate after the API responds  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-013: Error banner appears when the API returns 500  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-014: Error banner appears on a network error  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-015: Error banner does not appear on a successful call  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-016: iframe loads predator_prey.html independently  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-017: iframe loads even when the summary API fails  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-018: Page is responsive on a mobile viewport  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-023: API calls fall back to /api when VITE_API_BASE is not set  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-025: API client asks for JSON (Accept: application/json)  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-026: API client handles a 404 without crashing the frontend  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-027: API client handles a 503 without crashing the frontend  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-028: API client handles malformed JSON without crashing  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-029: No uncaught JS exceptions on any page load  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-030: No console errors on any page load  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-031: Pages load within acceptable time  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-032: Favicon loads correctly  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-033: App does not crash when the browser back button is used  (0.00s)
+PASSED   e2e/src/e2e/test_L9.cy.js::L9-034: Direct URL navigation works for all routes  (0.00s)
